@@ -1,0 +1,23 @@
+# Privacy: files and folders Claude should NOT read or access.
+# Add any path here that holds sensitive content.
+
+# Credentials and secrets
+.env
+.env.*
+*.key
+*.pem
+credentials/
+secrets/
+
+# Private journals (uncomment if you keep one)
+# private/
+# journal/
+
+# Financial documents (uncomment if you keep them here)
+# finance/
+
+# Health records (uncomment if you keep them here)
+# health/
+
+# Confidential client or customer data (uncomment if needed)
+# confidential/

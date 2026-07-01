@@ -1,0 +1,8 @@
+{
+  "name": "second-brain",
+  "version": "1.0.0",
+  "description": "Set up a personal second brain in Obsidian, then keep it useful. Run /second-brain-setup to scaffold the vault folders and CLAUDE.md routing files, then complete a guided brain dump so the assistant knows your world on day one. Two modes: Solo (blends work and personal, for founders, freelancers, and consultants) and Business (departments, team, and processes, for companies and teams).",
+  "author": {
+    "name": "Silver AI Consulting"
+  }
+}

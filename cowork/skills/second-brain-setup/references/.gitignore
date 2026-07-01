@@ -1,0 +1,34 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Obsidian workspace (changes per machine)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# Obsidian plugin binaries (users install these via Obsidian community plugins)
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/styles.css
+.obsidian/themes/*/theme.css
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Private content (never commit these to a public repo)
+Daily/*.md
+Intelligence/meetings/**
+
+# Optional private folders (uncomment if you use them)
+# private/
+# journal/
+# finance/
+# health/
+
+# Node modules (only if you add scripts)
+node_modules/
+
+# Logs
+*.log
