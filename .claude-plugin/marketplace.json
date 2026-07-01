@@ -1,0 +1,14 @@
+{
+  "name": "second-brain-template",
+  "owner": {
+    "name": "Silver AI Consulting",
+    "url": "https://github.com/vxfactor/second-brain-template"
+  },
+  "plugins": [
+    {
+      "name": "second-brain",
+      "source": "./plugin",
+      "description": "Set up an Obsidian second brain: folder structure, CLAUDE.md map, and a guided 12-topic interview. Works in Claude Cowork and Claude Code."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Onboarding Interview: The Guided Brain Dump
 
-Copy this whole file and paste it to Claude when you are ready to set up your second brain. It works the same whether you are in Claude Cowork (the desktop or web app) or Claude Code (the terminal). Just paste it and start talking.
+Copy this whole file and paste it to Claude when you are ready to set up your second brain. It works the same whether you are in Claude Cowork (the Claude Desktop app) or Claude Code (terminal, VS Code, JetBrains, desktop, or web). Just paste it and start talking.
 
 ## How this works (read this first)
 

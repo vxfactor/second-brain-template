@@ -1,20 +1,23 @@
 ---
 name: second-brain-setup
-description: Scaffold a personal second-brain vault in Obsidian and run a guided onboarding so the assistant knows your world from day one. Creates the folder structure, writes every CLAUDE.md routing file plus .claudeignore and .gitignore, then interviews you across 12 categories. Two modes, Solo (default) and Business. Use when the user says "set up my second brain", "bootstrap the vault", "run onboarding", or runs /second-brain-setup.
+description: Scaffold a personal second-brain vault in Obsidian and run a guided onboarding so the assistant knows your world from day one. Works in both Claude Cowork and Claude Code. Creates the folder structure, writes every CLAUDE.md routing file plus .claudeignore and .gitignore, then interviews you across 12 categories. In Cowork the interview is delivered as rich forms; in Claude Code (or plain chat) the same 12 categories come as a plain-text brain dump. Two modes, Solo (default) and Business. Use when the user says "set up my second brain", "bootstrap the vault", "run onboarding", or runs /second-brain:second-brain-setup.
 ---
 
-# Second Brain Setup and Onboarding (Cowork)
+# Second Brain Setup and Onboarding
 
-Run this when the user wants to set up their second brain, bootstrap the vault, or run onboarding. It runs inside Cowork against the empty folder the user attached to the chat. That folder is the vault root.
+Run this when the user wants to set up their second brain, bootstrap the vault, or run onboarding. It works in both Claude Cowork and Claude Code.
+
+- In **Cowork**, it runs against the empty folder the user attached to the chat. That folder is the vault root.
+- In **Claude Code** (or plain chat), it runs against the working directory, or a folder the user names. That folder is the vault root.
 
 Three phases:
 - **Phase 0**: pick a mode (Solo or Business).
 - **Phase A**: build the folder structure and write every system file.
-- **Phase B**: interview the user with rich forms and personalize the vault.
+- **Phase B**: interview the user and personalize the vault. The delivery adapts to the environment.
 
 ## Before you start: pre-flight check
 
-Look for a `CLAUDE.md` file in the vault root only (the attached folder). Do not search subfolders or parent folders.
+Look for a `CLAUDE.md` file in the vault root only. Do not search subfolders or parent folders.
 
 - **If it exists**: the vault is already set up. Ask the user to pick one:
   - **Re-run the interview**: keep the structure, refresh the Context files from new answers.
@@ -29,7 +32,7 @@ Why: a `CLAUDE.md` in the root is the signal that a vault was already built here
 Every `references/<file>` mentioned below lives in the `references/` folder next to this SKILL.md, not in the vault. Two rules:
 
 - **Read from** `references/<file>`: resolve relative to this SKILL.md.
-- **Write to** `./<Folder>/CLAUDE.md`: resolve relative to the vault root (the attached folder).
+- **Write to** `./<Folder>/CLAUDE.md`: resolve relative to the vault root.
 
 If the Read tool cannot open a `references/` path directly, find the folder once and reuse that path prefix for the rest of the run:
 
@@ -163,11 +166,44 @@ Then go to Phase B.
 
 ## Phase B: guided brain dump
 
-This is a guided brain dump across **12 categories** of the user's life and work, delivered as **3 rich forms with 4 categories each**. The bullets inside each category are inspiration, not a checklist. The user riffs on whatever lands.
+This is a guided brain dump across **12 categories** of the user's life and work. The bullets inside each category are inspiration, not a checklist. The user riffs on whatever lands.
 
 The pitch to the user: sit down for an hour, pour a beer, and brain dump. It is not only to make the assistant feel personal on day one. It is a useful exercise on its own.
 
-### The form tool: mcp__visualize__show_widget
+### Detect your environment (do this first)
+
+Check whether the tool `mcp__visualize__show_widget` is available to you in this session.
+
+- **If `mcp__visualize__show_widget` is available**: you are in Claude Cowork. Deliver the interview as **3 rich HTML forms**. Follow **B-Cowork** below.
+- **If it is not available**: you are in Claude Code or plain chat. Deliver the same 12 categories as a **plain-text brain dump**. Follow **B-Text** below.
+
+Either way, the 12 categories are identical. Only the delivery changes. Use AskUserQuestion only for the Phase 0 mode selection, never for the brain dump itself.
+
+### How the user can answer each category (both environments)
+
+For any category, the user can:
+1. **Paste a dictation transcript.** Open phone or computer dictation (Whisper works well), ramble for two to five minutes, paste the text. Tell the user out loud: the fastest way to fill a category is to talk, not type.
+2. **Paste links.** A website, an About page, a LinkedIn profile, a Notion page, a Google Doc.
+3. **Paste file paths.** A path to a PDF, a brand guide, a slide export.
+4. **Type long-form.**
+
+Two kinds of knowledge: what lives in your head (dictate it) and what already lives online or in a file (paste the link or path). Mix freely. Leave a category blank to skip it.
+
+### Ingesting answers (both environments)
+
+For each category the user fills in:
+1. Brain-dump text: if non-empty, keep the raw text tagged by category. Do not paraphrase.
+2. Links or paths: split on newlines. For each line, an http(s) URL gets fetched with WebFetch; a file path gets read; a folder path gets listed then each file read.
+
+Merge everything into a working corpus tagged by category before you build.
+
+---
+
+### B-Cowork: the 3-form path
+
+The 12 categories arrive as **3 rich forms with 4 categories each**.
+
+#### The form tool: mcp__visualize__show_widget
 
 Each of the 3 forms is one call to `mcp__visualize__show_widget`. Fields:
 
@@ -179,17 +215,7 @@ Each of the 3 forms is one call to `mcp__visualize__show_widget`. Fields:
 
 The user fills the form and submits. The submitted values come back as the tool result. Then fire the next form.
 
-### How the user can answer each category
-
-Inside a category's textarea, the user can:
-1. **Paste a dictation transcript.** Open phone or computer dictation (Whisper works well), ramble for two to five minutes, paste the text. Give the user this tip out loud: the fastest way to fill a category is to talk, not type.
-2. **Paste links.** A website, an About page, a LinkedIn profile, a Notion page, a Google Doc.
-3. **Paste file paths.** A path to a PDF, a brand guide, a slide export.
-4. **Type long-form.**
-
-Two kinds of knowledge: what lives in your head (dictate it) and what already lives online or in a file (paste the link or path). Mix freely. Leave a category blank to skip it.
-
-### One orienting message before Form 1
+#### One orienting message before Form 1
 
 Send this (or close to it), no tool call yet:
 
@@ -201,7 +227,7 @@ Send this (or close to it), no tool call yet:
 >
 > Sit down for an hour. Pour a beer. This is worth it. Submit each form when you are ready. Type "skip all" anytime to jump to defaults.
 
-### Form HTML shape
+#### Form HTML shape
 
 Each form is one `<form class="elicit">` with a header and four category blocks. Each category block has a label, the inspiration bullets, a brain-dump textarea, and a links or paths textarea. Per category:
 
@@ -234,29 +260,53 @@ Header at the top of the form:
 </div>
 ```
 
-### Reading a submission
+#### Reading a submission
 
 The result maps each input name to its value:
 - `cat{N}_braindump` is a string (the typed text or transcript).
 - `cat{N}_links` is a string (one URL or path per line).
 
-A category is skipped only when both boxes are empty.
+A category is skipped only when both boxes are empty. Ingest per the "Ingesting answers" rules above, then fire the next form. No commentary between forms.
 
-### Between forms: ingest, then fire the next form
+---
 
-After a form returns, for each of its four categories:
-1. `cat{N}_braindump`: if non-empty, keep the raw text tagged by category. Do not paraphrase.
-2. `cat{N}_links`: split on newlines. For each line, an http(s) URL gets fetched with WebFetch; a file path gets read; a folder path gets listed then each file read.
+### B-Text: the plain-text path
 
-Merge everything into a working corpus tagged by category. Then fire the next form. No commentary between forms.
+There is no form tool here, so run the interview in plain chat. Deliver the **same 12 categories** grouped into the same three sets of four.
+
+#### One orienting message before you start
+
+Send this (or close to it):
+
+> Let's fill your vault. Twelve categories about you and your work, in three short sets of four. This is not a quiz. It is a guided brain dump.
+>
+> The fastest way to answer is to talk, not type: open dictation on your phone or computer (Whisper works well), ramble for a couple of minutes per category, then paste the transcript here. You can also paste links (an About page, a LinkedIn profile, a Notion page) or file paths (a brand guide PDF, a slide export). Type long-form if you prefer.
+>
+> Two ways to do this, your call:
+> - One big paste: dump everything you want me to know in one message, roughly in category order. I will sort it.
+> - Category by category: I list a set of four, you answer what lands, we move to the next set.
+>
+> Riff on the prompts, you do not have to hit every one. Skip any category. Say "skip all" anytime to build with defaults.
+
+Then ask the user which way they want to go. If they just start pasting, take it.
+
+#### Running it category by category
+
+List one set of four categories at a time as plain text: the number, the category name, and its inspiration bullets. Then wait for the user's reply. Ingest their answer per the "Ingesting answers" rules, then list the next set. Cover all 12, then build.
+
+Do not use AskUserQuestion for the brain dump. It is for the mode choice only. The brain dump is free-form pasted text, links, and paths.
+
+#### Running it as one big paste
+
+If the user pastes everything at once, split their text across the 12 categories yourself as best you can, fetch any links, read any paths, and build. Ask a short follow-up only if a whole set of four came back empty and the user did not say "skip all".
 
 ---
 
 ### Solo mode: the 12 categories
 
-Same shape, three forms of four.
+Same content in both environments. Three sets of four.
 
-**Form 1, "You and business"** (one widget call, title `sb_setup_form_1`):
+**Set 1, "You and business"** (Cowork title `sb_setup_form_1`):
 
 **1. You.** Name, role, location, industry. When you do your best work. How you would want a respected peer to introduce you. Five words that describe you.
 
@@ -266,7 +316,7 @@ Same shape, three forms of four.
 
 **4. The promise.** The one to three problems you solve. For each: do customers know they have it, or do you teach them? Value proposition in one sentence. The promise or guarantee. Why customers actually pick you, in their words if you have heard them.
 
-**Form 2, "Customer and brand"** (title `sb_setup_form_2`):
+**Set 2, "Customer and brand"** (Cowork title `sb_setup_form_2`):
 
 **5. The customer.** Title, role, industry, responsibilities. Their day and the tools they live in. The words they use for their problem. The outcome they want. What triggers the search. How long they take to decide. Three to five real examples (names, profiles, or companies).
 
@@ -276,7 +326,7 @@ Same shape, three forms of four.
 
 **8. This year's priorities.** One to three outcomes with a number attached. The why behind each. What you are saying no to in order to focus.
 
-**Form 3, "How you operate"** (title `sb_setup_form_3`):
+**Set 3, "How you operate"** (Cowork title `sb_setup_form_3`):
 
 **9. Active projects.** For each: name, one-line purpose, status, deadline. Who else is involved.
 
@@ -290,9 +340,9 @@ Same shape, three forms of four.
 
 ### Business mode: the 12 categories
 
-Same shape, three forms of four.
+Same content in both environments. Three sets of four.
 
-**Form 1, "You and company"** (title `sb_setup_form_1`):
+**Set 1, "You and company"** (Cowork title `sb_setup_form_1`):
 
 **1. You, as operator.** Name, title, department, who you report to. What you can sign off alone. Location and working style. What is draining your attention.
 
@@ -302,7 +352,7 @@ Same shape, three forms of four.
 
 **4. What you sell.** For each line: name, what it does, who buys it, revenue baseline, status (active, new, sunsetting).
 
-**Form 2, "Offer, customer, and brand"** (title `sb_setup_form_2`):
+**Set 2, "Offer, customer, and brand"** (Cowork title `sb_setup_form_2`):
 
 **5. The promise.** The one to three problems you solve. For each: aware or needs teaching. Value proposition in one sentence. The guarantee. Why customers pick you. A real result if you have one.
 
@@ -312,7 +362,7 @@ Same shape, three forms of four.
 
 **8. The positioning.** The enemy you are fighting. How you solve it differently. Brand personality in a few adjectives. The big concept. Three or four messages to own.
 
-**Form 3, "How the company operates"** (title `sb_setup_form_3`):
+**Set 3, "How the company operates"** (Cowork title `sb_setup_form_3`):
 
 **9. The team.** Departments and each lead. Team members who get their own profile: name, role, who they report to, full-time or contractor, location.
 
@@ -326,15 +376,15 @@ Same shape, three forms of four.
 
 ### Rules for Phase B
 
-- Accept whatever the user gives. Do not ask follow-ups inside or between forms.
-- If the user types "skip all", stop the forms and build with defaults.
-- If every form comes back empty, build with the scaffolds only.
+- Accept whatever the user gives. Do not pepper them with follow-ups.
+- If the user types "skip all", stop the interview and build with defaults.
+- If every answer comes back empty, build with the scaffolds only.
 
 ---
 
 ## Phase B build: personalize the vault
 
-After the forms (or "skip all"), build everything you can. Work quietly, do not narrate each file.
+After the interview (or "skip all"), build everything you can. Work quietly, do not narrate each file.
 
 ### The one rule that matters
 
@@ -376,11 +426,13 @@ Tell the user, in a few lines:
 
 ## Guidelines
 
-- Phase 0 is one question, the mode.
+- Phase 0 is one question, the mode, via AskUserQuestion.
 - Phase A is automated, no user input.
-- Phase B is 12 categories in 3 forms via `mcp__visualize__show_widget`. Bullets are inspiration, not strict asks. Always tell the user that dictation is the fastest way to fill a box.
-- No follow-ups between forms. Accept transcripts, links, file paths, or skips.
+- Phase B is environment-aware. Detect `mcp__visualize__show_widget` first: available means Cowork (3 rich forms); not available means Claude Code or plain chat (plain-text brain dump). Same 12 categories either way.
+- Always tell the user that dictation is the fastest way to answer.
+- Do not use AskUserQuestion for the brain dump. It is for the mode choice only.
 - Fetch every link, read every file, merge into one corpus before building.
 - Scaffolds are templates, not outputs. Replace every `[placeholder]` with real data. If a section has no data, delete it. Never ship a personal file with `[brackets]` left in.
 - Only create Context files that have real content.
+- Create the first daily note and confirm at the end.
 - Never use the em-dash character anywhere in the files you write.

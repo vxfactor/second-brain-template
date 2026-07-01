@@ -119,17 +119,17 @@ So the template gives you the few folders that matter and lets the content accum
 
 There are two ways to use an AI assistant with this vault, and they suit different people.
 
-- **Claude Cowork** is the desktop and web app. It has a normal chat window, buttons, and forms. You point it at your vault folder and talk to it. Nothing to install beyond the app itself, no terminal, no commands to memorize. It is the friendly front door.
-- **Claude Code** runs in the terminal (the command-line window). It is more powerful and scriptable, and it suits people who are already comfortable with a terminal and want tighter control.
+- **Claude Cowork** runs in the Claude Desktop app (macOS, Windows, and Linux in beta). It is a paid feature (Pro, Max, Team, or Enterprise), and it is not on the web or on mobile. You switch to it with the mode selector (Chat / Cowork) inside Claude Desktop. It has a normal chat window, buttons, and forms. You point it at your vault folder and talk to it. No terminal, no commands to memorize. It is the friendly front door.
+- **Claude Code** runs in more places: the terminal, the VS Code extension, JetBrains IDEs, a desktop app, and the web at claude.ai/code. It is more scriptable and suits people who want tighter control or scheduled runs that fire on their own.
 
-Both read and write the exact same vault of markdown files. The vault does not care which one you use.
+Both install the same `second-brain` plugin from this GitHub repo used as a plugin marketplace, and both read and write the exact same vault of markdown files. The vault does not care which one you use.
 
 Honest guidance on picking:
 
-- If you are not a developer, or you just want to get going without fuss, use **Cowork**. It is the right choice for most people and there is no shame in it; the vault works fully.
-- If you live in a terminal, want to automate things, or like fine-grained control, use **Claude Code**.
+- If you just want to get going without fuss, use **Cowork**. It is the right choice for most people and there is no shame in it; the vault works fully.
+- If you want to automate things, run scheduled updates, or like fine-grained control, use **Claude Code**.
 
-Why name the difference plainly: People waste time worrying they picked the "wrong" tool. There is no wrong tool here. Cowork trades some power for ease; Claude Code trades some ease for power. Same vault, same files, your choice. Start with whichever feels comfortable and switch anytime, because your notes never move.
+Why name the difference plainly: People waste time worrying they picked the "wrong" tool. There is no wrong tool here. Same plugin, same vault, same files, your choice. Start with whichever feels comfortable and switch anytime, because your notes never move.
 
 ---
 

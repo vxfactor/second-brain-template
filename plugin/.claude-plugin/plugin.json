@@ -1,0 +1,13 @@
+{
+  "name": "second-brain",
+  "displayName": "Second Brain",
+  "version": "1.0.0",
+  "description": "Turn any folder into an AI second brain in Obsidian. Run /second-brain:second-brain-setup to scaffold the vault folders and CLAUDE.md map, then complete a guided 12-topic brain dump so the assistant knows your world on day one. Two modes: Solo (blends work and personal, for founders, freelancers, and consultants) and Business (departments, team, and processes, for companies and teams). Runs in Claude Cowork and Claude Code.",
+  "author": {
+    "name": "Silver AI Consulting"
+  },
+  "homepage": "https://github.com/vxfactor/second-brain-template",
+  "repository": "https://github.com/vxfactor/second-brain-template",
+  "license": "MIT",
+  "keywords": ["second-brain", "obsidian", "cowork", "claude-code", "onboarding", "knowledge-management"]
+}
